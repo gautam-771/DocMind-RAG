@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: docmind-backend
+
+  # ========================================
+  # PostgreSQL
+  # ========================================
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5434}/${DB_NAME:docmind}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # ========================================
+  # Ollama
+  # ========================================
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: codellama:latest
+          temperature: 0.2
+      embedding:
+        options:
+          model: nomic-embed-text:latest
+
+    # ========================================
+    # PGVector
+    # ========================================
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+        table-name: vector_store
+        schema-name: public
+        initialize-schema: true
+
+  # ========================================
+  # File Upload
+  # ========================================
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 50MB
+
+#app configurations
+app:
+  rag:
+    chunk-size: 700
+    top-k: 3
+    similarity-threshold: 0.55
+
+  cors:
+    allowed-origins: "*"
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+    allowed-headers: "*"
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 3600000
+
+
+
+bootui:
+  enabled: ON
+
+
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG

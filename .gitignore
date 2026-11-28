@@ -1,0 +1,36 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Java / Maven
+**/target/
+*.class
+
+# Node.js
+**/node_modules/
+**/dist/
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local configuration
+**/application-local.yml
+**/application-local.yaml
+**/application-local.properties
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Private reference and prompt documents
+docs/FRONTEND_BUILD_PROMPT.md
+docs/prompt.md
+
+# Local Docker configuration (contains database credentials)
+docker-compose.yml
+backend/docker-compose.yml
